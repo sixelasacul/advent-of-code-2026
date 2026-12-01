@@ -6,8 +6,8 @@ function logPart(partNumber: number, partFunction: () => unknown) {
   const { duration, result } = measurePerformance(partFunction);
   console.log(
     `${chalk.dim(
-      `[${duration.toFixed(2)}ms]`
-    )} Part ${partNumber}: ${chalk.green(result)}`
+      `[${duration.toFixed(2)}ms]`,
+    )} Part ${partNumber}: ${chalk.green(result)}`,
   );
 }
 
@@ -16,7 +16,7 @@ type PartFunction = (input: string) => number | void;
 export function runDay(
   day: number,
   part1Function: PartFunction,
-  part2Function: PartFunction = () => {}
+  part2Function: PartFunction = () => {},
 ) {
   console.group(chalk.underline(`Day ${day}`));
   const input = readDayInput(day);
